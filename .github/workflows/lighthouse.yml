@@ -18,7 +18,7 @@ jobs:
     name: Core Web Vitals budget
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # Skip until /infra-setup has generated the app.
       - name: Detect app
