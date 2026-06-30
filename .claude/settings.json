@@ -39,7 +39,9 @@
       "Bash(./node_modules/.bin/prettier --check .)",
       "Bash(./node_modules/.bin/vitest run *)",
       "Bash(awk '$2 != \"total\" && $1 > 400 { print \"FAIL:\", $2, $1, \"lines\" }')",
-      "Bash(git commit -q -m 'chore\\(types\\): add auth domain type aliases *)"
+      "Bash(git commit -q -m 'chore\\(types\\): add auth domain type aliases *)",
+      "Bash(node -p \"require\\('openapi-fetch/package.json'\\).version\")",
+      "Bash(git commit -q -m 'feat\\(lib\\): add 401 silent-refresh seam to api-client + route constants *)"
     ],
     "deny": []
   },

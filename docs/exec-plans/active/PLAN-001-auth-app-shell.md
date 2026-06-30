@@ -96,6 +96,17 @@ Added `CurrentUser` / `AuthTokens` aliases in `src/types/domain.types.ts` re-exp
 `UserResponse` / `TokenResponse` (no hand-mirrored shapes). Gate PASS attempt 1 (0 ts/lint, 100%
 coverage, 6/6 architecture tests). No ADR needed.
 
+### 2026-06-30 — Layer 2 (Lib) ✅
+
+`src/lib/api-client.ts`: added the 401 silent-refresh seam — `registerAuthRefresh(handler)`
+(dependency injection so `@/lib` never imports `@/features`) + an `onResponse` hook that, on 401,
+calls the injected handler and retries once (guards: skip `/auth/` endpoints, `x-vg-retry` marker to
+prevent loops, try/catch fallback to the original 401 if a consumed body can't be re-cloned).
+`src/lib/constants.ts`: added `ROUTES` + `REDIRECT_PARAM`. Query-key factories deferred to the hooks
+layer (api-contract rule owns them) — justified deviation from the plan's wording. Gate PASS attempt
+
+1. No ADR (pattern captured here).
+
 ---
 
 ## Decision Log
