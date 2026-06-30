@@ -31,7 +31,7 @@ jobs:
             echo "::notice::No package.json yet (bare harness) — skipping Lighthouse."
           fi
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         if: steps.app.outputs.exists == 'true'
         with:
           node-version: 'lts/*'
