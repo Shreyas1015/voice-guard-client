@@ -107,6 +107,16 @@ layer (api-contract rule owns them) — justified deviation from the plan's word
 
 1. No ADR (pattern captured here).
 
+### 2026-06-30 — Layer 3 (Hooks) ✅
+
+Added `use-current-user.ts` (query + `authKeys` factory), `use-login.ts`, `use-register.ts`,
+`use-logout.ts` (mutations), and `use-refresh-session.ts` (plain async `refreshSession`, callable
+from the api-client 401 seam). All unwrap `SuccessEnvelope.data` and normalise errors via
+`toApiError` (generic message on login failure — no field leak). **Deviation from plan:** the unit
+tests and MSW auth handlers were co-located here, not deferred to Layer 6 — the coverage gate
+enforces `src/hooks/**` ≥80 % continuously, so deferring would red-gate this layer. Layer 6 = E2E.
+Gate PASS (34 tests, 100 % coverage). No ADR.
+
 ---
 
 ## Decision Log
