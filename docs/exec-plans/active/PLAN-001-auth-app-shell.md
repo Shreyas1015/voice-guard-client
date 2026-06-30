@@ -119,6 +119,24 @@ Gate PASS (34 tests, 100 % coverage). No ADR.
 
 ---
 
+### 2026-06-30 — Layer 4 (Features) ✅
+
+`src/features/auth/`: `token-store.ts` (in-memory token seam → `setAccessToken`),
+`auth-provider.tsx` (`useAuthContext`; login/register/logout; boot-refresh; registers the 401
+refresh seam; derives `loading|authenticated|anonymous`), `login-form.tsx` + `register-form.tsx`
+(RHF + zodResolver, `z.email()`, accessible `role="alert"` errors, generic login error), and
+`route-guard.tsx` (`RequireAuth`/`RequireAnon`). `src/features/shell/app-shell.tsx` (top bar +
+Logout). Barrels added. **shadcn `form` CLI silently no-op'd**, so forms use RHF directly over
+Input/Label/Button (compliant with components rule). **Refactor for `react-hooks/set-state-in-effect`:**
+the disabled/error effect now only `clearTokens()` (status already derives to anonymous; the 401
+path clears via the seam) — no setState in an effect. Gate PASS (54 tests; features 87/79/96/89
+coverage). No ADR.
+
 ## Decision Log
 
-_(filled during build)_
+- **2026-06-30:** Forms built on react-hook-form directly (not the shadcn `Form` wrapper) — the
+  shadcn CLI repeatedly failed to emit `components/ui/form.tsx`. RHF + zodResolver over the existing
+  primitives meets the components rule (labels, `aria-describedby`, `role="alert"`) without
+  hand-copying a large vendor file.
+- **2026-06-30:** Test/code co-location — unit tests ship with their layer (3 & 4), not deferred to
+  Layer 6, because the coverage gate is continuous. Layer 6 is E2E only.

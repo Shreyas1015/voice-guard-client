@@ -42,7 +42,11 @@
       "Bash(git commit -q -m 'chore\\(types\\): add auth domain type aliases *)",
       "Bash(node -p \"require\\('openapi-fetch/package.json'\\).version\")",
       "Bash(git commit -q -m 'feat\\(lib\\): add 401 silent-refresh seam to api-client + route constants *)",
-      "Bash(git commit -q -m 'feat\\(hooks\\): add auth hooks \\(login/register/logout/current-user/refresh\\) *)"
+      "Bash(git commit -q -m 'feat\\(hooks\\): add auth hooks \\(login/register/logout/current-user/refresh\\) *)",
+      "Bash(node -p \"Object.keys\\(require\\('sonner'\\)\\).filter\\(k=>/toast/i.test\\(k\\)\\)\")",
+      "Bash(npx shadcn@latest add -y form)",
+      "Bash(npx shadcn@latest add form --overwrite)",
+      "Bash(git commit -q -m 'feat\\(auth\\): add auth feature — provider, forms, route guards, app shell *)"
     ],
     "deny": []
   },
