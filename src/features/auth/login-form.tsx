@@ -10,8 +10,12 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { useAuthContext } from '@/features/auth/auth-provider'
-import { parseError } from '@/utils/parse-error.util'
 import { REDIRECT_PARAM, ROUTES } from '@/lib/constants'
+
+// Anti-enumeration: login always shows ONE generic message, never the backend's reason
+// (which could reveal whether an account exists). The real error is still thrown by the
+// hook for logging.
+const GENERIC_LOGIN_ERROR = 'Invalid email or password'
 
 const loginSchema = z.object({
   email: z.email('Enter a valid email address'),
@@ -39,9 +43,8 @@ export function LoginForm() {
       await login(values.email, values.password)
       const next = searchParams.get(REDIRECT_PARAM)
       router.replace(next ? decodeURIComponent(next) : ROUTES.home)
-    } catch (err) {
-      // Generic — never disclose which credential was wrong (anti-enumeration).
-      setFormError(parseError(err, 'Invalid email or password'))
+    } catch {
+      setFormError(GENERIC_LOGIN_ERROR)
     }
   }
 

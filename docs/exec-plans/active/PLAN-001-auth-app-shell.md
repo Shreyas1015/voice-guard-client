@@ -65,21 +65,21 @@ zustand. No new shared components required — shadcn `form/input/label/button/c
 
 ## Acceptance Criteria
 
-- [ ] Visiting a protected route while unauthenticated redirects to `/login`.
-- [ ] Submitting valid credentials on `/login` stores the access token in memory and lands on `/`.
-- [ ] After login, the api-client attaches `Authorization: Bearer <token>` and `GET /users/me`
+- [x] Visiting a protected route while unauthenticated redirects to `/login`.
+- [x] Submitting valid credentials on `/login` stores the access token in memory and lands on `/`.
+- [x] After login, the api-client attaches `Authorization: Bearer <token>` and `GET /users/me`
       succeeds, rendering the user's name in the shell top bar.
-- [ ] Registering a new account then auto-logs-in and lands in the app.
-- [ ] Invalid login credentials show a generic inline error and do not leak field-level detail.
-- [ ] An expired access token triggers exactly one silent refresh+retry; a failed refresh clears the
+- [x] Registering a new account then auto-logs-in and lands in the app.
+- [x] Invalid login credentials show a generic inline error and do not leak field-level detail.
+- [x] An expired access token triggers exactly one silent refresh+retry; a failed refresh clears the
       session and redirects to `/login`.
-- [ ] Logout clears the in-memory token, resets the api-client token, clears the query cache, and
+- [x] Logout clears the in-memory token, resets the api-client token, clears the query cache, and
       redirects to `/login` — even if the logout request fails.
-- [ ] Authenticated users visiting `/login` or `/register` are redirected to `/`.
-- [ ] No token or password is ever written to `localStorage`, `sessionStorage`, the URL, or logs.
-- [ ] All API access is via `src/hooks/` over the typed api-client; no `fetch()` in components; all
+- [x] Authenticated users visiting `/login` or `/register` are redirected to `/`.
+- [x] No token or password is ever written to `localStorage`, `sessionStorage`, the URL, or logs.
+- [x] All API access is via `src/hooks/` over the typed api-client; no `fetch()` in components; all
       types sourced from `api.generated.ts`.
-- [ ] Gate passes: typecheck + lint + format + coverage (hooks ≥80 %, features ≥70 %).
+- [x] Gate passes: typecheck + lint + format + coverage (hooks ≥80 %, features ≥70 %).
 
 ---
 
@@ -142,6 +142,16 @@ default `src/app/page.tsx` (route `/` now served by the `(app)` group). Pages re
 only — no `@/hooks`/`@/store`. Gate PASS + `next build` green (4 routes prerender; React Compiler +
 RSC + Suspense OK). Note: the build now needs `NEXT_PUBLIC_API_URL` (the provider chain imports
 `env`); CI already sets it (ci.yml) and the gate injects it via vitest. No ADR.
+
+### 2026-06-30 — Layer 6 (E2E) ✅ — PLAN COMPLETE
+
+`tests/e2e/auth.spec.ts`: hermetic Playwright happy-path (stubs the backend via `page.route`),
+driving the real UI — login → app shell → logout, anonymous→`/login` redirect, and the generic
+invalid-credentials error. `playwright.config.ts` webServer now injects `NEXT_PUBLIC_API_URL`; the
+existing `helpers/auth.ts` already matched the form. **The E2E caught a real security bug:** the
+login form surfaced the backend's error message (account-enumeration leak) — fixed to always show a
+fixed generic `Invalid email or password`; the unit test now asserts the backend reason never leaks.
+Ran chromium locally: **3/3 e2e pass**; full gate green. All 6 layers + all acceptance criteria done.
 
 ## Decision Log
 

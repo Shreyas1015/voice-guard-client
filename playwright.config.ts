@@ -15,5 +15,8 @@ export default defineConfig({
     command: 'npm run dev',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
+    // env.ts validates NEXT_PUBLIC_API_URL at import — the dev server needs it or every
+    // page throws. The e2e specs stub this origin's responses via page.route().
+    env: { NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:8000' },
   },
 })

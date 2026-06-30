@@ -45,13 +45,15 @@ describe('LoginForm', () => {
     await waitFor(() => expect(replace).toHaveBeenCalledWith('/'))
   })
 
-  it('shows a generic error when login fails', async () => {
-    login.mockRejectedValue(new Error('Invalid email or password'))
+  it('shows a generic error and never leaks the backend reason (anti-enumeration)', async () => {
+    // Backend says something specific ("no such user") — the form must NOT surface it.
+    login.mockRejectedValue(new Error('no account for that email'))
     render(<LoginForm />)
     await userEvent.type(screen.getByLabelText('Email'), 'agent@example.com')
     await userEvent.type(screen.getByLabelText('Password'), 'wrongpass')
     await userEvent.click(screen.getByRole('button', { name: /sign in/i }))
     expect(await screen.findByText('Invalid email or password')).toBeInTheDocument()
+    expect(screen.queryByText(/no account for that email/i)).not.toBeInTheDocument()
     expect(replace).not.toHaveBeenCalled()
   })
 })
