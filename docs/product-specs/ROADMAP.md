@@ -80,7 +80,7 @@ risk_score, created_at }`. Redis pub/sub, **live-only, no replay** (the durable 
 
 | Order   | Spec ID  | Name                                                    | Feature Area                     | Implements (backend domain)                                                       | Depends On | Skeleton | Status      |
 | ------- | -------- | ------------------------------------------------------- | -------------------------------- | --------------------------------------------------------------------------------- | ---------- | -------- | ----------- |
-| 1       | SPEC-001 | Auth & App Shell                                        | Auth & Identity                  | `auth/*`, `users/me`                                                              | —          | ✅ yes   | READY       |
+| 1       | SPEC-001 | Auth & App Shell                                        | Auth & Identity                  | `auth/*`, `users/me`                                                              | —          | ✅ yes   | SHIPPED     |
 | 2       | —        | Org Context & Role-Based Navigation                     | App Shell & Org Context          | `organizations` (list/get), `organizations/{id}/members/me`                       | 1          | —        | NOT_STARTED |
 | 3       | —        | Shared Real-Time (WebSocket) Client & Status Primitives | App Shell & Org Context          | `WS …/alerts` + `…/dashboard`, `…/live-state` (foundation — the live transport)   | 2          | —        | NOT_STARTED |
 | 4       | —        | Supervisor Live Dashboard                               | Live Supervision                 | `…/dashboard`, `…/calls` (list), `…/calls/{id}/live-state`                        | 3          | —        | NOT_STARTED |

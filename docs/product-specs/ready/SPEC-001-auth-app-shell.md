@@ -1,6 +1,6 @@
 # SPEC-001 — Auth & App Shell
 
-**Status:** READY
+**Status:** SHIPPED
 **Created:** 2026-06-30
 **Plan:** PLAN-001
 **Feature area:** Auth & Identity

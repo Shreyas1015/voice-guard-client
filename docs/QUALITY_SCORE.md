@@ -15,16 +15,16 @@ Updated by /garbage-collect after every feature.
 
 | Check                                | Status |
 | ------------------------------------ | ------ |
-| No cross-layer imports               | —      |
-| No files > 400 lines                 | —      |
-| No process.env outside env.ts        | —      |
-| No console.log in src/               | —      |
-| No direct fetch() in components      | —      |
-| api.generated.ts not manually edited | —      |
-| Utils: 100% test coverage            | —      |
+| No cross-layer imports               | PASS   |
+| No files > 400 lines                 | PASS   |
+| No process.env outside env.ts        | PASS   |
+| No console.log in src/               | PASS   |
+| No direct fetch() in components      | PASS   |
+| api.generated.ts not manually edited | PASS   |
+| Utils: 100% test coverage            | PASS   |
 
 ## Domain Grades
 
-| Domain             | Grade | Coverage | Last Updated | Notes |
-| ------------------ | ----- | -------- | ------------ | ----- |
-| _(no domains yet)_ | —     | —        | —            | —     |
+| Domain          | Grade | Coverage                              | Last Updated | Notes                                                                            |
+| --------------- | ----- | ------------------------------------- | ------------ | -------------------------------------------------------------------------------- |
+| Auth (SPEC-001) | A     | utils 100% / hooks 100% / features 87 | 2026-06-30   | 54 unit tests + 3 e2e (chromium). Gate green. 3 low-priority debt items (P2/P3). |

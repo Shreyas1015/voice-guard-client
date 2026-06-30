@@ -1,9 +1,9 @@
 # PLAN-001 — Auth & App Shell
 
-**Status:** IN_PROGRESS
+**Status:** COMPLETE
 **Spec:** docs/product-specs/ready/SPEC-001-auth-app-shell.md
 **Created:** 2026-06-30
-**Completed:** —
+**Completed:** 2026-06-30
 
 ---
 

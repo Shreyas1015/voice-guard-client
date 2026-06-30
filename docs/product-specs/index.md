@@ -5,7 +5,7 @@
 
 | ID       | Name             | Status  | Plan     | Created    |
 | -------- | ---------------- | ------- | -------- | ---------- |
-| SPEC-001 | Auth & App Shell | PLANNED | PLAN-001 | 2026-06-30 |
+| SPEC-001 | Auth & App Shell | SHIPPED | PLAN-001 | 2026-06-30 |
 
 ## Statuses
 
