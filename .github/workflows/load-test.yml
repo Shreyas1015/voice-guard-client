@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # The k6 scripts are written by /infra-setup (tests/load/*.js). Fail loudly with
       # a fix hint if they are missing, instead of a cryptic k6 "file not found".
