@@ -1,0 +1,103 @@
+# PLAN-001 — Auth & App Shell
+
+**Status:** IN_PROGRESS
+**Spec:** docs/product-specs/ready/SPEC-001-auth-app-shell.md
+**Created:** 2026-06-30
+**Completed:** —
+
+---
+
+## Goal
+
+Ship the walking skeleton: login/register → access token in memory → bearer-authed `GET /users/me`
+through a TanStack Query hook → rendered inside a protected app shell, with logout, route guards,
+and one-shot silent refresh — proving routing + auth + openapi-fetch + TanStack Query end-to-end.
+
+---
+
+## Pre-Build Step
+
+Run `/api-sync` to ensure `src/types/api.generated.ts` is current. (It was generated from the
+present `openapi.json` and the spec hasn't changed it; re-run only if `openapi.json` moved.)
+
+---
+
+## Key Design Notes (read before building — they cross layer boundaries)
+
+- **Provider nesting (root layout):** `app/layout.tsx` → `<Providers>` (components: QueryClient) →
+  `<AuthProvider>` (feature) → `{children}`. `AuthProvider` must be **inside** QueryClientProvider
+  (it uses query/mutations) and wrap **both** route groups (the public `/login` needs auth context
+  to redirect an already-signed-in user). Layouts may import `@/features` + `@/components` but **not**
+  `@/hooks`/`@/store` (ESLint) — so the layout renders the feature provider, not hooks directly.
+- **Token seam (the cookie-upgrade boundary):** `src/features/auth/token-store.ts` holds the access
+  and refresh tokens in memory and is the ONLY place tokens are read/written. It calls the
+  api-client's existing `setAccessToken` so the request middleware attaches the bearer. When the
+  backend later issues the refresh token as an httpOnly cookie, only this module changes
+  (memory → cookie).
+- **401 silent-refresh seam (lib ↔ feature, no boundary break):** `src/lib/api-client.ts` gains an
+  `onResponse` hook that, on `401`, calls an **injected** refresh handler then retries the request
+  once. The handler is registered by `AuthProvider` via a new `registerAuthRefresh(fn)` export —
+  dependency injection so `@/lib` never imports `@/features`. Guard against refresh-loops (don't
+  retry the refresh call itself; at most one retry).
+- **Envelope unwrap:** every hook returns `response.data.data` (the `SuccessEnvelope.data`), typed
+  from `components['schemas'][...]`. Normalise errors through `toApiError` (`@/lib/api-error`).
+- **Route groups:** `(auth)` = public (redirect authed → `/`), `(app)` = protected (redirect anon →
+  `/login`, preserving intended path). Delete the default `src/app/page.tsx` — `/` is served by
+  `src/app/(app)/page.tsx`.
+
+---
+
+## Layer Build Order
+
+| #   | Layer    | Files                                                                                                                                                                                                                                                                                                                                            | Gate Focuses On                                                                        |
+| --- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| 1   | Types    | `src/types/domain.types.ts` — convenience aliases (`CurrentUser`, `AuthTokens`) re-exporting `components['schemas']['UserResponse'\|'TokenResponse']`                                                                                                                                                                                            | Zero non-type imports; no hand-mirrored API shapes (alias the generated)               |
+| 2   | Lib      | `src/lib/api-client.ts` — add `onResponse` 401→inject-refresh→retry + `registerAuthRefresh()`; `src/lib/constants.ts` — `ROUTES` (`/login`,`/register`,`/`) + auth query keys                                                                                                                                                                    | No `@/features` import in lib; `process.env` stays out; one-retry guard                |
+| 3   | Hooks    | `src/hooks/use-current-user.ts` (query `GET /users/me`); `src/hooks/use-login.ts`, `use-register.ts`, `use-logout.ts` (mutations); `src/hooks/use-refresh-session.ts` (imperative refresh call)                                                                                                                                                  | openapi-fetch only; unwrap `.data`; `toApiError`; stable query keys                    |
+| 4   | Features | `src/features/auth/token-store.ts`; `src/features/auth/auth-provider.tsx` (`useAuthContext`, login/register/logout, boot-refresh, registers refresh handler, guard state); `src/features/auth/login-form.tsx`; `src/features/auth/register-form.tsx`; `src/features/auth/route-guard.tsx`; `src/features/shell/app-shell.tsx` (top bar + Logout) | Loading/error states; RHF+zod; a11y (labels, `role="alert"`); no tokens in web storage |
+| 5   | App      | edit `src/app/layout.tsx` (nest `<AuthProvider>`); `src/app/(auth)/layout.tsx` + `(auth)/login/page.tsx` + `(auth)/register/page.tsx`; `src/app/(app)/layout.tsx` (guard + shell) + `(app)/page.tsx` (Home); **delete** `src/app/page.tsx`                                                                                                       | Pages render features only — no `@/hooks`/`@/store` in pages/layouts                   |
+| 6   | Tests    | `tests/mocks/handlers.ts` (+auth endpoints); `tests/unit/hooks/*` (login/current-user/logout via MSW); `tests/unit/features/auth/*` (forms render + interaction + a11y, token-store pure); `tests/e2e/auth.spec.ts` (login→home→logout); wire `tests/e2e/helpers/auth.ts` to the real form                                                       | Coverage: hooks ≥80 %, features ≥70 %; E2E happy path green                            |
+
+_(No Store layer: auth/session state lives in `AuthProvider` (React context) + TanStack Query, not
+zustand. No new shared components required — shadcn `form/input/label/button/card/sonner` already in.)_
+
+---
+
+## Acceptance Criteria
+
+- [ ] Visiting a protected route while unauthenticated redirects to `/login`.
+- [ ] Submitting valid credentials on `/login` stores the access token in memory and lands on `/`.
+- [ ] After login, the api-client attaches `Authorization: Bearer <token>` and `GET /users/me`
+      succeeds, rendering the user's name in the shell top bar.
+- [ ] Registering a new account then auto-logs-in and lands in the app.
+- [ ] Invalid login credentials show a generic inline error and do not leak field-level detail.
+- [ ] An expired access token triggers exactly one silent refresh+retry; a failed refresh clears the
+      session and redirects to `/login`.
+- [ ] Logout clears the in-memory token, resets the api-client token, clears the query cache, and
+      redirects to `/login` — even if the logout request fails.
+- [ ] Authenticated users visiting `/login` or `/register` are redirected to `/`.
+- [ ] No token or password is ever written to `localStorage`, `sessionStorage`, the URL, or logs.
+- [ ] All API access is via `src/hooks/` over the typed api-client; no `fetch()` in components; all
+      types sourced from `api.generated.ts`.
+- [ ] Gate passes: typecheck + lint + format + coverage (hooks ≥80 %, features ≥70 %).
+
+---
+
+## Progress Log
+
+### 2026-06-30 — Plan created
+
+Sliced SPEC-001 into 6 layers (Types → Lib → Hooks → Features → App → Tests). Refresh-token storage
+resolved upstream (memory-only v1 behind a cookie-ready `TokenStore` seam; see spec Decisions).
+
+### 2026-06-30 — Layer 1 (Types) ✅
+
+Added `CurrentUser` / `AuthTokens` aliases in `src/types/domain.types.ts` re-exporting the generated
+`UserResponse` / `TokenResponse` (no hand-mirrored shapes). Gate PASS attempt 1 (0 ts/lint, 100%
+coverage, 6/6 architecture tests). No ADR needed.
+
+---
+
+## Decision Log
+
+_(filled during build)_
