@@ -46,7 +46,9 @@
       "Bash(node -p \"Object.keys\\(require\\('sonner'\\)\\).filter\\(k=>/toast/i.test\\(k\\)\\)\")",
       "Bash(npx shadcn@latest add -y form)",
       "Bash(npx shadcn@latest add form --overwrite)",
-      "Bash(git commit -q -m 'feat\\(auth\\): add auth feature — provider, forms, route guards, app shell *)"
+      "Bash(git commit -q -m 'feat\\(auth\\): add auth feature — provider, forms, route guards, app shell *)",
+      "Bash(NEXT_PUBLIC_API_URL=http://localhost:8000 npm run build)",
+      "Bash(git commit -q -m 'feat\\(app\\): wire auth route groups, layouts, and pages *)"
     ],
     "deny": []
   },

@@ -132,6 +132,17 @@ the disabled/error effect now only `clearTokens()` (status already derives to an
 path clears via the seam) — no setState in an effect. Gate PASS (54 tests; features 87/79/96/89
 coverage). No ADR.
 
+### 2026-06-30 — Layer 5 (App) ✅
+
+Wired `AuthProvider` into `src/app/layout.tsx` (inside `<Providers>`). Added route groups:
+`(auth)/layout.tsx` (`RequireAnon` + centred shell) with `login/page.tsx` + `register/page.tsx`
+(cards rendering the feature forms; `LoginForm` wrapped in `<Suspense>` for `useSearchParams`), and
+`(app)/layout.tsx` (`RequireAuth` + `AppShell`) with `(app)/page.tsx` (static Home). Deleted the
+default `src/app/page.tsx` (route `/` now served by the `(app)` group). Pages render features/`@/lib`
+only — no `@/hooks`/`@/store`. Gate PASS + `next build` green (4 routes prerender; React Compiler +
+RSC + Suspense OK). Note: the build now needs `NEXT_PUBLIC_API_URL` (the provider chain imports
+`env`); CI already sets it (ci.yml) and the gate injects it via vitest. No ADR.
+
 ## Decision Log
 
 - **2026-06-30:** Forms built on react-hook-form directly (not the shadcn `Form` wrapper) — the
