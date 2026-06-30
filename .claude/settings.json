@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(node *)",
+      "Bash(git *)",
+      "Bash(bash *)",
+      "Bash(sh *)",
+      "Bash(cat *)",
+      "Bash(ls *)",
+      "Bash(grep *)",
+      "Bash(find *)",
+      "Bash(wc *)",
+      "Bash(k6 *)",
+      "Bash(npm --version)",
+      "Bash(bash .claude/scripts/infra-setup.sh)",
+      "Bash(node -p \"\\({zod:require\\('./package.json'\\).dependencies.zod, rq:require\\('./package.json'\\).dependencies['@tanstack/react-query']}\\)\")",
+      "Bash(node -e ' *)",
+      "Bash(npm run *)",
+      "Bash(npx prettier *)",
+      "mcp__context7__query-docs",
+      "Bash(npm install *)",
+      "Bash(node -p \"require\\('./package.json'\\).devDependencies['babel-plugin-react-compiler']\")",
+      "Bash(git add *)",
+      "Bash(git commit -q -m 'chore\\(infra\\): phase 0 infrastructure setup *)"
+    ],
+    "deny": []
+  },
+  "model": "claude-opus-4-8",
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/hooks/post-write.sh"
+          }
+        ]
+      }
+    ]
+  }
+}

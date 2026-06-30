@@ -1,0 +1,4629 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "voice-guard", "version": "0.0.1" },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "tags": ["health"],
+        "summary": "Health",
+        "description": "Liveness: the process is running and can serve requests.",
+        "operationId": "health_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": { "type": "string" },
+                  "type": "object",
+                  "title": "Response Health V1 Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ready": {
+      "get": {
+        "tags": ["health"],
+        "summary": "Ready",
+        "description": "Readiness: dependencies (database) are reachable; 503 if not.",
+        "operationId": "ready_v1_ready_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": { "type": "string" },
+                  "type": "object",
+                  "title": "Response Ready V1 Ready Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/register": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Register",
+        "operationId": "register_api_v1_auth_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/RegisterInput" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_UserResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Login",
+        "operationId": "login_api_v1_auth_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/LoginInput" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_TokenResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Refresh",
+        "operationId": "refresh_api_v1_auth_refresh_post",
+        "requestBody": {
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/RefreshInput" } }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_TokenResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "tags": ["auth"],
+        "summary": "Logout",
+        "description": "Revoke the caller's access token (and optional refresh token) \u2014 DPDPA session control.",
+        "operationId": "logout_api_v1_auth_logout_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/LogoutInput" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_dict_str__bool__" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/me": {
+      "get": {
+        "tags": ["users"],
+        "summary": "Me",
+        "operationId": "me_api_v1_users_me_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_UserResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/me/export": {
+      "get": {
+        "tags": ["users"],
+        "summary": "Export Me",
+        "description": "DPDPA data export \u2014 the caller's account + the calls they handled (SPEC-018).",
+        "operationId": "export_me_api_v1_users_me_export_get",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_UserDataExport_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/me/erase": {
+      "post": {
+        "tags": ["users"],
+        "summary": "Erase Me",
+        "description": "DPDPA right-to-erasure \u2014 anonymise the caller's account, keep the audit trail (SPEC-018).",
+        "operationId": "erase_me_api_v1_users_me_erase_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_ErasureResult_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations": {
+      "post": {
+        "tags": ["organizations"],
+        "summary": "Create Organization",
+        "operationId": "create_organization_api_v1_organizations_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/CreateOrganizationInput" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_OrganizationResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["organizations"],
+        "summary": "List Organizations",
+        "operationId": "list_organizations_api_v1_organizations_get",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Cursor" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope_PageResult_OrganizationResponse__"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}": {
+      "get": {
+        "tags": ["organizations"],
+        "summary": "Get Organization",
+        "operationId": "get_organization_api_v1_organizations__org_id__get",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_OrganizationResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": ["organizations"],
+        "summary": "Update Organization",
+        "operationId": "update_organization_api_v1_organizations__org_id__patch",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateOrganizationInput" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_OrganizationResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/members/me": {
+      "get": {
+        "tags": ["members"],
+        "summary": "Get My Membership",
+        "operationId": "get_my_membership_api_v1_organizations__org_id__members_me_get",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_MembershipResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/members": {
+      "get": {
+        "tags": ["members"],
+        "summary": "List Members",
+        "operationId": "list_members_api_v1_organizations__org_id__members_get",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Cursor" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": { "type": "integer", "default": 20, "title": "Limit" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope_PageResult_MembershipResponse__"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["members"],
+        "summary": "Add Member",
+        "operationId": "add_member_api_v1_organizations__org_id__members_post",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/AddMemberInput" } }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_MembershipResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/members/{user_id}": {
+      "patch": {
+        "tags": ["members"],
+        "summary": "Update Member",
+        "operationId": "update_member_api_v1_organizations__org_id__members__user_id__patch",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "User Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/UpdateMembershipInput" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_MembershipResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["members"],
+        "summary": "Remove Member",
+        "operationId": "remove_member_api_v1_organizations__org_id__members__user_id__delete",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "User Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_dict_str__bool__" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/teams": {
+      "post": {
+        "tags": ["teams"],
+        "summary": "Create Team",
+        "operationId": "create_team_api_v1_organizations__org_id__teams_post",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/CreateTeamInput" } }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_TeamResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["teams"],
+        "summary": "List Teams",
+        "operationId": "list_teams_api_v1_organizations__org_id__teams_get",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Cursor" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope_PageResult_TeamResponse__"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/teams/{team_id}": {
+      "patch": {
+        "tags": ["teams"],
+        "summary": "Update Team",
+        "operationId": "update_team_api_v1_organizations__org_id__teams__team_id__patch",
+        "parameters": [
+          {
+            "name": "team_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Team Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/UpdateTeamInput" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_TeamResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/teams/{team_id}/members": {
+      "get": {
+        "tags": ["teams"],
+        "summary": "List Team Members",
+        "operationId": "list_team_members_api_v1_organizations__org_id__teams__team_id__members_get",
+        "parameters": [
+          {
+            "name": "team_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Team Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Cursor" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope_PageResult_TeamMemberResponse__"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": ["teams"],
+        "summary": "Add Team Member",
+        "operationId": "add_team_member_api_v1_organizations__org_id__teams__team_id__members_post",
+        "parameters": [
+          {
+            "name": "team_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Team Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/AddTeamMemberInput" } }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_TeamMemberResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/teams/{team_id}/members/{user_id}": {
+      "delete": {
+        "tags": ["teams"],
+        "summary": "Remove Team Member",
+        "operationId": "remove_team_member_api_v1_organizations__org_id__teams__team_id__members__user_id__delete",
+        "parameters": [
+          {
+            "name": "team_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Team Id" }
+          },
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "User Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_dict_str__bool__" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/calls": {
+      "post": {
+        "tags": ["calls"],
+        "summary": "Start Call",
+        "operationId": "start_call_api_v1_organizations__org_id__calls_post",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/StartCallInput" } }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_CallResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["calls"],
+        "summary": "List Calls",
+        "operationId": "list_calls_api_v1_organizations__org_id__calls_get",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "$ref": "#/components/schemas/CallStatus" }, { "type": "null" }],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "agent_user_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string", "format": "uuid" }, { "type": "null" }],
+              "title": "Agent User Id"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Cursor" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope_PageResult_CallResponse__"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/calls/{call_id}": {
+      "get": {
+        "tags": ["calls"],
+        "summary": "Get Call",
+        "operationId": "get_call_api_v1_organizations__org_id__calls__call_id__get",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Call Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_CallResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/calls/{call_id}/activate": {
+      "post": {
+        "tags": ["calls"],
+        "summary": "Activate Call",
+        "operationId": "activate_call_api_v1_organizations__org_id__calls__call_id__activate_post",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Call Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_CallResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/calls/{call_id}/end": {
+      "post": {
+        "tags": ["calls"],
+        "summary": "End Call",
+        "operationId": "end_call_api_v1_organizations__org_id__calls__call_id__end_post",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Call Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [{ "$ref": "#/components/schemas/EndCallInput" }, { "type": "null" }],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_CallResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/calls/{call_id}/fail": {
+      "post": {
+        "tags": ["calls"],
+        "summary": "Fail Call",
+        "operationId": "fail_call_api_v1_organizations__org_id__calls__call_id__fail_post",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Call Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [{ "$ref": "#/components/schemas/FailCallInput" }, { "type": "null" }],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_CallResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/calls/{call_id}/audio": {
+      "post": {
+        "tags": ["transcripts"],
+        "summary": "Ingest Audio",
+        "operationId": "ingest_audio_api_v1_organizations__org_id__calls__call_id__audio_post",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Call Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/IngestAudioInput" } }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_IngestAck_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/calls/{call_id}/transcript": {
+      "get": {
+        "tags": ["transcripts"],
+        "summary": "Read Transcript",
+        "operationId": "read_transcript_api_v1_organizations__org_id__calls__call_id__transcript_get",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Call Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Since" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope_list_TranscriptSegment__"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/calls/{call_id}/redacted-transcript": {
+      "get": {
+        "tags": ["redacted-transcripts"],
+        "summary": "Read Redacted Transcript",
+        "operationId": "read_redacted_transcript_api_v1_organizations__org_id__calls__call_id__redacted_transcript_get",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Call Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Cursor" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope_PageResult_RedactedSegment__"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/calls/{call_id}/pii-summary": {
+      "get": {
+        "tags": ["redacted-transcripts"],
+        "summary": "Read Pii Summary",
+        "operationId": "read_pii_summary_api_v1_organizations__org_id__calls__call_id__pii_summary_get",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Call Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_PiiSummary_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/calls/{call_id}/windows": {
+      "get": {
+        "tags": ["windows"],
+        "summary": "Read Windows",
+        "operationId": "read_windows_api_v1_organizations__org_id__calls__call_id__windows_get",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Call Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_list_TranscriptWindow__" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/calls/{call_id}/live-state": {
+      "get": {
+        "tags": ["windows"],
+        "summary": "Read Live State",
+        "operationId": "read_live_state_api_v1_organizations__org_id__calls__call_id__live_state_get",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Call Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_LiveCallState_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/knowledge-base/circulars": {
+      "post": {
+        "tags": ["knowledge-base"],
+        "summary": "Ingest Circular",
+        "operationId": "ingest_circular_api_v1_knowledge_base_circulars_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/IngestCircularInput" } }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_CircularDetailResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["knowledge-base"],
+        "summary": "List Circulars",
+        "operationId": "list_circulars_api_v1_knowledge_base_circulars_get",
+        "parameters": [
+          {
+            "name": "regulator",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "$ref": "#/components/schemas/Regulator" }, { "type": "null" }],
+              "title": "Regulator"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Cursor" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope_PageResult_CircularResponse__"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/knowledge-base/circulars/{circular_id}": {
+      "get": {
+        "tags": ["knowledge-base"],
+        "summary": "Get Circular",
+        "operationId": "get_circular_api_v1_knowledge_base_circulars__circular_id__get",
+        "parameters": [
+          {
+            "name": "circular_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Circular Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_CircularDetailResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": ["knowledge-base"],
+        "summary": "Delete Circular",
+        "operationId": "delete_circular_api_v1_knowledge_base_circulars__circular_id__delete",
+        "parameters": [
+          {
+            "name": "circular_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Circular Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_dict_str__bool__" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/knowledge-base/search": {
+      "post": {
+        "tags": ["knowledge-base"],
+        "summary": "Search",
+        "operationId": "search_api_v1_knowledge_base_search_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/SearchInput" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_list_SearchHit__" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agents/regulator/evaluate": {
+      "post": {
+        "tags": ["agents"],
+        "summary": "Evaluate Regulator",
+        "operationId": "evaluate_regulator_api_v1_agents_regulator_evaluate_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/EvaluateInput" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_RegulatorVerdict_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agents/script-auditor/evaluate": {
+      "post": {
+        "tags": ["agents"],
+        "summary": "Evaluate Script Auditor",
+        "operationId": "evaluate_script_auditor_api_v1_agents_script_auditor_evaluate_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/ScriptAuditInput" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_ScriptAuditVerdict_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agents/sentiment/evaluate": {
+      "post": {
+        "tags": ["agents"],
+        "summary": "Evaluate Sentiment",
+        "operationId": "evaluate_sentiment_api_v1_agents_sentiment_evaluate_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/EvaluateInput" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_SentimentVerdict_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/agents/safety/evaluate": {
+      "post": {
+        "tags": ["agents"],
+        "summary": "Evaluate Safety",
+        "operationId": "evaluate_safety_api_v1_agents_safety_evaluate_post",
+        "parameters": [
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/EvaluateInput" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_SafetyVerdict_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/calls/{call_id}/assess": {
+      "post": {
+        "tags": ["assessment"],
+        "summary": "Assess Window",
+        "operationId": "assess_window_api_v1_organizations__org_id__calls__call_id__assess_post",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Call Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/AssessInput" } }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_WindowAssessment_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/violations": {
+      "get": {
+        "tags": ["violations"],
+        "summary": "List Violations",
+        "operationId": "list_violations_api_v1_organizations__org_id__violations_get",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "severity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "$ref": "#/components/schemas/Severity" }, { "type": "null" }],
+              "title": "Severity"
+            }
+          },
+          {
+            "name": "source_agent",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "$ref": "#/components/schemas/SourceAgent" }, { "type": "null" }],
+              "title": "Source Agent"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Cursor" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope_PageResult_ViolationResponse__"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/violations/{violation_id}": {
+      "get": {
+        "tags": ["violations"],
+        "summary": "Get Violation",
+        "operationId": "get_violation_api_v1_organizations__org_id__violations__violation_id__get",
+        "parameters": [
+          {
+            "name": "violation_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Violation Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_ViolationResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/calls/{call_id}/violations": {
+      "get": {
+        "tags": ["violations"],
+        "summary": "List Call Violations",
+        "operationId": "list_call_violations_api_v1_organizations__org_id__calls__call_id__violations_get",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Call Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Cursor" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope_PageResult_ViolationResponse__"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/violations/{violation_id}/ticket": {
+      "post": {
+        "tags": ["tickets"],
+        "summary": "File Ticket",
+        "operationId": "file_ticket_api_v1_organizations__org_id__violations__violation_id__ticket_post",
+        "parameters": [
+          {
+            "name": "violation_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Violation Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_IncidentTicketResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/tickets": {
+      "get": {
+        "tags": ["tickets"],
+        "summary": "List Tickets",
+        "operationId": "list_tickets_api_v1_organizations__org_id__tickets_get",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "$ref": "#/components/schemas/TicketStatus" }, { "type": "null" }],
+              "title": "Status"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Cursor" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SuccessEnvelope_PageResult_IncidentTicketResponse__"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/tickets/{ticket_id}": {
+      "get": {
+        "tags": ["tickets"],
+        "summary": "Get Ticket",
+        "operationId": "get_ticket_api_v1_organizations__org_id__tickets__ticket_id__get",
+        "parameters": [
+          {
+            "name": "ticket_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Ticket Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_IncidentTicketResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/dashboard": {
+      "get": {
+        "tags": ["dashboard"],
+        "summary": "Get Dashboard",
+        "operationId": "get_dashboard_api_v1_organizations__org_id__dashboard_get",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_DashboardFeed_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/calls/{call_id}/summary": {
+      "post": {
+        "tags": ["summaries"],
+        "summary": "Enqueue Summary",
+        "operationId": "enqueue_summary_api_v1_organizations__org_id__calls__call_id__summary_post",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Call Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_dict_str__bool__" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": ["summaries"],
+        "summary": "Get Summary",
+        "operationId": "get_summary_api_v1_organizations__org_id__calls__call_id__summary_get",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Call Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_CallSummaryResponse_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/compliance-report": {
+      "get": {
+        "tags": ["reporting"],
+        "summary": "Compliance Report",
+        "description": "Org compliance aggregate over an optional date window (SUPERVISOR+).",
+        "operationId": "compliance_report_api_v1_organizations__org_id__compliance_report_get",
+        "parameters": [
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string", "format": "date" }, { "type": "null" }],
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string", "format": "date" }, { "type": "null" }],
+              "title": "To"
+            }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_ComplianceReport_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/organizations/{org_id}/calls/{call_id}/audit-export": {
+      "get": {
+        "tags": ["reporting"],
+        "summary": "Audit Export",
+        "description": "The per-call defensible audit bundle (redacted) \u2014 404 if cross-org/unknown.",
+        "operationId": "audit_export_api_v1_organizations__org_id__calls__call_id__audit_export_get",
+        "parameters": [
+          {
+            "name": "call_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Call Id" }
+          },
+          {
+            "name": "org_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid", "title": "Org Id" }
+          },
+          {
+            "name": "authorization",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string" }, { "type": "null" }],
+              "title": "Authorization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SuccessEnvelope_CallAuditExport_" }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AddMemberInput": {
+        "properties": {
+          "email": { "type": "string", "format": "email", "title": "Email" },
+          "role": { "$ref": "#/components/schemas/OrgRole" }
+        },
+        "type": "object",
+        "required": ["email", "role"],
+        "title": "AddMemberInput",
+        "description": "Add an existing user (by email) to an org with a role."
+      },
+      "AddTeamMemberInput": {
+        "properties": { "user_id": { "type": "string", "format": "uuid", "title": "User Id" } },
+        "type": "object",
+        "required": ["user_id"],
+        "title": "AddTeamMemberInput",
+        "description": "Add an existing AGENT member of the org to the team."
+      },
+      "AssessInput": {
+        "properties": {
+          "text": { "type": "string", "maxLength": 8000, "minLength": 1, "title": "Text" }
+        },
+        "type": "object",
+        "required": ["text"],
+        "title": "AssessInput",
+        "description": "Run the full agent fan-out over one (redacted) window."
+      },
+      "CallAuditExport": {
+        "properties": {
+          "call": { "$ref": "#/components/schemas/CallResponse" },
+          "transcript": {
+            "items": { "$ref": "#/components/schemas/RedactedSegment" },
+            "type": "array",
+            "title": "Transcript"
+          },
+          "violations": {
+            "items": { "$ref": "#/components/schemas/ViolationResponse" },
+            "type": "array",
+            "title": "Violations"
+          },
+          "tickets": {
+            "items": { "$ref": "#/components/schemas/IncidentTicketResponse" },
+            "type": "array",
+            "title": "Tickets"
+          },
+          "summary": {
+            "anyOf": [{ "$ref": "#/components/schemas/CallSummaryResponse" }, { "type": "null" }]
+          }
+        },
+        "type": "object",
+        "required": ["call", "transcript", "violations", "tickets", "summary"],
+        "title": "CallAuditExport",
+        "description": "The per-call defensible audit bundle (redacted)."
+      },
+      "CallDirection": {
+        "type": "string",
+        "enum": ["INBOUND", "OUTBOUND"],
+        "title": "CallDirection",
+        "description": "Who placed the call."
+      },
+      "CallLiveStatus": {
+        "type": "string",
+        "enum": ["LIVE", "IDLE"],
+        "title": "CallLiveStatus",
+        "description": "Whether a call's live-state record is currently active (SPEC-007)."
+      },
+      "CallResponse": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "organization_id": { "type": "string", "format": "uuid", "title": "Organization Id" },
+          "agent_user_id": { "type": "string", "format": "uuid", "title": "Agent User Id" },
+          "team_id": {
+            "anyOf": [{ "type": "string", "format": "uuid" }, { "type": "null" }],
+            "title": "Team Id"
+          },
+          "borrower_ref": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Borrower Ref"
+          },
+          "direction": { "$ref": "#/components/schemas/CallDirection" },
+          "status": { "$ref": "#/components/schemas/CallStatus" },
+          "external_call_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "External Call Id"
+          },
+          "started_at": {
+            "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }],
+            "title": "Started At"
+          },
+          "ended_at": {
+            "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }],
+            "title": "Ended At"
+          },
+          "disposition": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Disposition"
+          },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "organization_id",
+          "agent_user_id",
+          "team_id",
+          "borrower_ref",
+          "direction",
+          "status",
+          "external_call_id",
+          "started_at",
+          "ended_at",
+          "disposition",
+          "created_at"
+        ],
+        "title": "CallResponse",
+        "description": "A call session within an organization."
+      },
+      "CallStatus": {
+        "type": "string",
+        "enum": ["INITIATED", "ACTIVE", "ENDED", "FAILED"],
+        "title": "CallStatus",
+        "description": "Call lifecycle state (see SPEC-004 state machine)."
+      },
+      "CallSummaryResponse": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "organization_id": { "type": "string", "format": "uuid", "title": "Organization Id" },
+          "call_id": { "type": "string", "format": "uuid", "title": "Call Id" },
+          "compliance_score": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Compliance Score"
+          },
+          "summary": { "type": "string", "title": "Summary" },
+          "follow_ups": { "items": { "type": "string" }, "type": "array", "title": "Follow Ups" },
+          "violation_count": { "type": "integer", "minimum": 0.0, "title": "Violation Count" },
+          "status": { "$ref": "#/components/schemas/SummaryStatus" },
+          "generated_at": { "type": "string", "format": "date-time", "title": "Generated At" },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "organization_id",
+          "call_id",
+          "compliance_score",
+          "summary",
+          "follow_ups",
+          "violation_count",
+          "status",
+          "generated_at",
+          "created_at"
+        ],
+        "title": "CallSummaryResponse",
+        "description": "A durable post-call synthesis record."
+      },
+      "ChecklistItemResult": {
+        "properties": {
+          "item": { "type": "string", "title": "Item" },
+          "covered": { "type": "boolean", "title": "Covered" },
+          "evidence": { "type": "string", "maxLength": 1000, "title": "Evidence", "default": "" }
+        },
+        "type": "object",
+        "required": ["item", "covered"],
+        "title": "ChecklistItemResult",
+        "description": "Whether one required script item was covered, with supporting evidence."
+      },
+      "CircularChunkResponse": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "circular_id": { "type": "string", "format": "uuid", "title": "Circular Id" },
+          "chunk_index": { "type": "integer", "title": "Chunk Index" },
+          "text": { "type": "string", "title": "Text" },
+          "token_estimate": { "type": "integer", "title": "Token Estimate" }
+        },
+        "type": "object",
+        "required": ["id", "circular_id", "chunk_index", "text", "token_estimate"],
+        "title": "CircularChunkResponse",
+        "description": "One retrieval chunk of a circular."
+      },
+      "CircularDetailResponse": {
+        "properties": {
+          "circular": { "$ref": "#/components/schemas/CircularResponse" },
+          "chunks": {
+            "items": { "$ref": "#/components/schemas/CircularChunkResponse" },
+            "type": "array",
+            "title": "Chunks"
+          }
+        },
+        "type": "object",
+        "required": ["circular", "chunks"],
+        "title": "CircularDetailResponse",
+        "description": "A circular plus its ordered chunks."
+      },
+      "CircularResponse": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "regulator": { "$ref": "#/components/schemas/Regulator" },
+          "circular_number": { "type": "string", "title": "Circular Number" },
+          "title": { "type": "string", "title": "Title" },
+          "source_url": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Source Url"
+          },
+          "issued_date": { "type": "string", "format": "date", "title": "Issued Date" },
+          "summary": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Summary" },
+          "status": { "$ref": "#/components/schemas/CircularStatus" },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "regulator",
+          "circular_number",
+          "title",
+          "source_url",
+          "issued_date",
+          "summary",
+          "status",
+          "created_at"
+        ],
+        "title": "CircularResponse",
+        "description": "A circular's metadata (no chunk bodies)."
+      },
+      "CircularStatus": {
+        "type": "string",
+        "enum": ["ACTIVE", "SUPERSEDED"],
+        "title": "CircularStatus",
+        "description": "Reference status of a circular (no lifecycle transitions in v1)."
+      },
+      "Citation": {
+        "properties": {
+          "regulator": { "$ref": "#/components/schemas/Regulator" },
+          "circular_number": { "type": "string", "title": "Circular Number" },
+          "title": { "type": "string", "title": "Title" },
+          "chunk_text": { "type": "string", "title": "Chunk Text" },
+          "score": { "type": "number", "title": "Score" }
+        },
+        "type": "object",
+        "required": ["regulator", "circular_number", "title", "chunk_text", "score"],
+        "title": "Citation",
+        "description": "A grounding reference to a circular chunk the verdict relied on."
+      },
+      "ComplianceReport": {
+        "properties": {
+          "organization_id": { "type": "string", "format": "uuid", "title": "Organization Id" },
+          "period_from": {
+            "anyOf": [{ "type": "string", "format": "date" }, { "type": "null" }],
+            "title": "Period From"
+          },
+          "period_to": {
+            "anyOf": [{ "type": "string", "format": "date" }, { "type": "null" }],
+            "title": "Period To"
+          },
+          "total_calls": { "type": "integer", "minimum": 0.0, "title": "Total Calls" },
+          "total_violations": { "type": "integer", "minimum": 0.0, "title": "Total Violations" },
+          "by_severity": {
+            "additionalProperties": { "type": "integer" },
+            "type": "object",
+            "title": "By Severity"
+          },
+          "by_source_agent": {
+            "additionalProperties": { "type": "integer" },
+            "type": "object",
+            "title": "By Source Agent"
+          },
+          "by_regulator": {
+            "additionalProperties": { "type": "integer" },
+            "type": "object",
+            "title": "By Regulator"
+          },
+          "avg_compliance_score": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Avg Compliance Score"
+          },
+          "summaries_count": { "type": "integer", "minimum": 0.0, "title": "Summaries Count" },
+          "generated_at": { "type": "string", "format": "date-time", "title": "Generated At" }
+        },
+        "type": "object",
+        "required": [
+          "organization_id",
+          "period_from",
+          "period_to",
+          "total_calls",
+          "total_violations",
+          "avg_compliance_score",
+          "summaries_count",
+          "generated_at"
+        ],
+        "title": "ComplianceReport",
+        "description": "Org-level compliance aggregate over an optional date window."
+      },
+      "CreateOrganizationInput": {
+        "properties": {
+          "name": { "type": "string", "maxLength": 200, "minLength": 1, "title": "Name" },
+          "slug": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100,
+                "minLength": 1,
+                "pattern": "^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$"
+              },
+              { "type": "null" }
+            ],
+            "title": "Slug"
+          }
+        },
+        "type": "object",
+        "required": ["name"],
+        "title": "CreateOrganizationInput",
+        "description": "Create payload. `slug` is optional \u2014 derived from `name` when omitted."
+      },
+      "CreateTeamInput": {
+        "properties": {
+          "name": { "type": "string", "maxLength": 200, "minLength": 1, "title": "Name" },
+          "supervisor_user_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Supervisor User Id"
+          }
+        },
+        "type": "object",
+        "required": ["name", "supervisor_user_id"],
+        "title": "CreateTeamInput",
+        "description": "Create a team led by an existing SUPERVISOR+ member."
+      },
+      "DashboardEntry": {
+        "properties": {
+          "call_id": { "type": "string", "format": "uuid", "title": "Call Id" },
+          "agent_user_id": { "type": "string", "format": "uuid", "title": "Agent User Id" },
+          "status": { "$ref": "#/components/schemas/CallStatus" },
+          "started_at": {
+            "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }],
+            "title": "Started At"
+          },
+          "risk_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Risk Score",
+            "default": 0.0
+          },
+          "sentiment": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Sentiment"
+          },
+          "window_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Window Count",
+            "default": 0
+          },
+          "last_activity_at": {
+            "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }],
+            "title": "Last Activity At"
+          }
+        },
+        "type": "object",
+        "required": ["call_id", "agent_user_id", "status", "started_at"],
+        "title": "DashboardEntry",
+        "description": "One active call enriched with its live risk/sentiment signals."
+      },
+      "DashboardFeed": {
+        "properties": {
+          "entries": {
+            "items": { "$ref": "#/components/schemas/DashboardEntry" },
+            "type": "array",
+            "title": "Entries"
+          },
+          "generated_at": { "type": "string", "format": "date-time", "title": "Generated At" }
+        },
+        "type": "object",
+        "required": ["generated_at"],
+        "title": "DashboardFeed",
+        "description": "A point-in-time snapshot of an org's live calls, risk-sorted (hottest first)."
+      },
+      "EndCallInput": {
+        "properties": {
+          "disposition": {
+            "anyOf": [{ "type": "string", "maxLength": 500 }, { "type": "null" }],
+            "title": "Disposition"
+          }
+        },
+        "type": "object",
+        "title": "EndCallInput",
+        "description": "End an ACTIVE call (ACTIVE \u2192 ENDED)."
+      },
+      "ErasureResult": {
+        "properties": {
+          "user_id": { "type": "string", "format": "uuid", "title": "User Id" },
+          "anonymised": { "type": "boolean", "title": "Anonymised" },
+          "audit_records_retained": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Audit Records Retained"
+          }
+        },
+        "type": "object",
+        "required": ["user_id", "anonymised", "audit_records_retained"],
+        "title": "ErasureResult",
+        "description": "Outcome of a DPDPA erasure request."
+      },
+      "EvaluateInput": {
+        "properties": {
+          "text": { "type": "string", "maxLength": 8000, "minLength": 1, "title": "Text" },
+          "regulator": {
+            "anyOf": [{ "$ref": "#/components/schemas/Regulator" }, { "type": "null" }]
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "default": 5
+          }
+        },
+        "type": "object",
+        "required": ["text"],
+        "title": "EvaluateInput",
+        "description": "Run an agent over a piece of (redacted) transcript text."
+      },
+      "FailCallInput": {
+        "properties": {
+          "disposition": {
+            "anyOf": [{ "type": "string", "maxLength": 500 }, { "type": "null" }],
+            "title": "Disposition"
+          }
+        },
+        "type": "object",
+        "title": "FailCallInput",
+        "description": "Fail a non-terminal call (INITIATED|ACTIVE \u2192 FAILED); disposition is the reason."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": { "$ref": "#/components/schemas/ValidationError" },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IncidentTicketResponse": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "organization_id": { "type": "string", "format": "uuid", "title": "Organization Id" },
+          "violation_id": { "type": "string", "format": "uuid", "title": "Violation Id" },
+          "provider": { "$ref": "#/components/schemas/TicketProvider" },
+          "status": { "$ref": "#/components/schemas/TicketStatus" },
+          "external_ticket_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "External Ticket Id"
+          },
+          "summary": { "type": "string", "title": "Summary" },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "organization_id",
+          "violation_id",
+          "provider",
+          "status",
+          "external_ticket_id",
+          "summary",
+          "created_at"
+        ],
+        "title": "IncidentTicketResponse",
+        "description": "A durable incident-ticket record."
+      },
+      "IngestAck": {
+        "properties": {
+          "stream_id": { "type": "string", "title": "Stream Id" },
+          "call_id": { "type": "string", "format": "uuid", "title": "Call Id" },
+          "sequence": { "type": "integer", "title": "Sequence" }
+        },
+        "type": "object",
+        "required": ["stream_id", "call_id", "sequence"],
+        "title": "IngestAck",
+        "description": "Acknowledgement returned by the (decoupled) ingest endpoint."
+      },
+      "IngestAudioInput": {
+        "properties": {
+          "sequence": { "type": "integer", "minimum": 0.0, "title": "Sequence" },
+          "audio": { "type": "string", "minLength": 1, "title": "Audio" },
+          "sample_rate": {
+            "type": "integer",
+            "maximum": 48000.0,
+            "minimum": 8000.0,
+            "title": "Sample Rate",
+            "default": 16000
+          },
+          "encoding": {
+            "type": "string",
+            "maxLength": 32,
+            "title": "Encoding",
+            "default": "LINEAR16"
+          },
+          "language": {
+            "anyOf": [{ "type": "string", "maxLength": 16 }, { "type": "null" }],
+            "title": "Language"
+          }
+        },
+        "type": "object",
+        "required": ["sequence", "audio"],
+        "title": "IngestAudioInput",
+        "description": "The POST body for ingesting one audio chunk (server sets call_id + received_at)."
+      },
+      "IngestCircularInput": {
+        "properties": {
+          "regulator": { "$ref": "#/components/schemas/Regulator" },
+          "circular_number": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 1,
+            "title": "Circular Number"
+          },
+          "title": { "type": "string", "maxLength": 512, "minLength": 1, "title": "Title" },
+          "source_url": {
+            "anyOf": [{ "type": "string", "maxLength": 1024 }, { "type": "null" }],
+            "title": "Source Url"
+          },
+          "issued_date": { "type": "string", "format": "date", "title": "Issued Date" },
+          "summary": {
+            "anyOf": [{ "type": "string", "maxLength": 4000 }, { "type": "null" }],
+            "title": "Summary"
+          },
+          "raw_text": {
+            "type": "string",
+            "maxLength": 500000,
+            "minLength": 1,
+            "title": "Raw Text"
+          },
+          "status": { "$ref": "#/components/schemas/CircularStatus", "default": "ACTIVE" }
+        },
+        "type": "object",
+        "required": ["regulator", "circular_number", "title", "issued_date", "raw_text"],
+        "title": "IngestCircularInput",
+        "description": "Ingest one circular: metadata + raw text (server chunks + embeds + indexes)."
+      },
+      "LiveCallState": {
+        "properties": {
+          "call_id": { "type": "string", "format": "uuid", "title": "Call Id" },
+          "status": { "$ref": "#/components/schemas/CallLiveStatus", "default": "LIVE" },
+          "last_sequence": {
+            "type": "integer",
+            "minimum": -1.0,
+            "title": "Last Sequence",
+            "default": -1
+          },
+          "window_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Window Count",
+            "default": 0
+          },
+          "last_activity_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Last Activity At"
+          },
+          "risk_score": {
+            "anyOf": [{ "type": "number" }, { "type": "null" }],
+            "title": "Risk Score"
+          },
+          "sentiment": {
+            "anyOf": [{ "type": "string", "maxLength": 32 }, { "type": "null" }],
+            "title": "Sentiment"
+          },
+          "disclosures": { "items": { "type": "string" }, "type": "array", "title": "Disclosures" }
+        },
+        "type": "object",
+        "required": ["call_id", "last_activity_at"],
+        "title": "LiveCallState",
+        "description": "Per-call hot state (SPEC-007) \u2014 Redis hash, TTL-refreshed on activity.\n\n`status` + counters are owned here; `risk_score` / `sentiment` / `disclosures` are\n**reserved** for the detection agents (SPEC-009+) to populate."
+      },
+      "LoginInput": {
+        "properties": {
+          "email": { "type": "string", "format": "email", "title": "Email" },
+          "password": { "type": "string", "maxLength": 128, "minLength": 1, "title": "Password" }
+        },
+        "type": "object",
+        "required": ["email", "password"],
+        "title": "LoginInput",
+        "description": "Login payload \u2014 credentials exchanged for tokens."
+      },
+      "LogoutInput": {
+        "properties": {
+          "refresh_token": {
+            "anyOf": [{ "type": "string", "minLength": 1 }, { "type": "null" }],
+            "title": "Refresh Token"
+          }
+        },
+        "type": "object",
+        "title": "LogoutInput",
+        "description": "Logout payload \u2014 optionally revoke a refresh token alongside the access token."
+      },
+      "MembershipResponse": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "organization_id": { "type": "string", "format": "uuid", "title": "Organization Id" },
+          "user_id": { "type": "string", "format": "uuid", "title": "User Id" },
+          "email": { "type": "string", "format": "email", "title": "Email" },
+          "name": { "type": "string", "title": "Name" },
+          "role": { "$ref": "#/components/schemas/OrgRole" },
+          "status": { "$ref": "#/components/schemas/MembershipStatus" },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "organization_id",
+          "user_id",
+          "email",
+          "name",
+          "role",
+          "status",
+          "created_at"
+        ],
+        "title": "MembershipResponse",
+        "description": "A member of an org, including the member's email/name (joined from `users`)."
+      },
+      "MembershipStatus": {
+        "type": "string",
+        "enum": ["ACTIVE", "SUSPENDED"],
+        "title": "MembershipStatus",
+        "description": "Membership state \u2014 only ACTIVE members have org access."
+      },
+      "Meta": {
+        "properties": {
+          "request_id": { "type": "string", "title": "Request Id" },
+          "timestamp": { "type": "string", "format": "date-time", "title": "Timestamp" }
+        },
+        "type": "object",
+        "required": ["request_id", "timestamp"],
+        "title": "Meta",
+        "description": "Envelope metadata attached to every response."
+      },
+      "OrgRole": {
+        "type": "string",
+        "enum": ["OWNER", "COMPLIANCE_ADMIN", "SUPERVISOR", "AGENT"],
+        "title": "OrgRole",
+        "description": "Org-scoped role. Declared highest-privilege first (hierarchy = definition order)."
+      },
+      "OrganizationResponse": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "name": { "type": "string", "title": "Name" },
+          "slug": { "type": "string", "title": "Slug" },
+          "status": { "$ref": "#/components/schemas/OrganizationStatus" },
+          "created_by_user_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Created By User Id"
+          },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" }
+        },
+        "type": "object",
+        "required": ["id", "name", "slug", "status", "created_by_user_id", "created_at"],
+        "title": "OrganizationResponse",
+        "description": "Public organization representation."
+      },
+      "OrganizationStatus": {
+        "type": "string",
+        "enum": ["ACTIVE", "SUSPENDED"],
+        "title": "OrganizationStatus",
+        "description": "Tenant lifecycle state."
+      },
+      "PageResult_CallResponse_": {
+        "properties": {
+          "items": {
+            "items": { "$ref": "#/components/schemas/CallResponse" },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Next Cursor"
+          },
+          "has_more": { "type": "boolean", "title": "Has More", "default": false }
+        },
+        "type": "object",
+        "required": ["items"],
+        "title": "PageResult[CallResponse]"
+      },
+      "PageResult_CircularResponse_": {
+        "properties": {
+          "items": {
+            "items": { "$ref": "#/components/schemas/CircularResponse" },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Next Cursor"
+          },
+          "has_more": { "type": "boolean", "title": "Has More", "default": false }
+        },
+        "type": "object",
+        "required": ["items"],
+        "title": "PageResult[CircularResponse]"
+      },
+      "PageResult_IncidentTicketResponse_": {
+        "properties": {
+          "items": {
+            "items": { "$ref": "#/components/schemas/IncidentTicketResponse" },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Next Cursor"
+          },
+          "has_more": { "type": "boolean", "title": "Has More", "default": false }
+        },
+        "type": "object",
+        "required": ["items"],
+        "title": "PageResult[IncidentTicketResponse]"
+      },
+      "PageResult_MembershipResponse_": {
+        "properties": {
+          "items": {
+            "items": { "$ref": "#/components/schemas/MembershipResponse" },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Next Cursor"
+          },
+          "has_more": { "type": "boolean", "title": "Has More", "default": false }
+        },
+        "type": "object",
+        "required": ["items"],
+        "title": "PageResult[MembershipResponse]"
+      },
+      "PageResult_OrganizationResponse_": {
+        "properties": {
+          "items": {
+            "items": { "$ref": "#/components/schemas/OrganizationResponse" },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Next Cursor"
+          },
+          "has_more": { "type": "boolean", "title": "Has More", "default": false }
+        },
+        "type": "object",
+        "required": ["items"],
+        "title": "PageResult[OrganizationResponse]"
+      },
+      "PageResult_RedactedSegment_": {
+        "properties": {
+          "items": {
+            "items": { "$ref": "#/components/schemas/RedactedSegment" },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Next Cursor"
+          },
+          "has_more": { "type": "boolean", "title": "Has More", "default": false }
+        },
+        "type": "object",
+        "required": ["items"],
+        "title": "PageResult[RedactedSegment]"
+      },
+      "PageResult_TeamMemberResponse_": {
+        "properties": {
+          "items": {
+            "items": { "$ref": "#/components/schemas/TeamMemberResponse" },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Next Cursor"
+          },
+          "has_more": { "type": "boolean", "title": "Has More", "default": false }
+        },
+        "type": "object",
+        "required": ["items"],
+        "title": "PageResult[TeamMemberResponse]"
+      },
+      "PageResult_TeamResponse_": {
+        "properties": {
+          "items": {
+            "items": { "$ref": "#/components/schemas/TeamResponse" },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Next Cursor"
+          },
+          "has_more": { "type": "boolean", "title": "Has More", "default": false }
+        },
+        "type": "object",
+        "required": ["items"],
+        "title": "PageResult[TeamResponse]"
+      },
+      "PageResult_ViolationResponse_": {
+        "properties": {
+          "items": {
+            "items": { "$ref": "#/components/schemas/ViolationResponse" },
+            "type": "array",
+            "title": "Items"
+          },
+          "next_cursor": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Next Cursor"
+          },
+          "has_more": { "type": "boolean", "title": "Has More", "default": false }
+        },
+        "type": "object",
+        "required": ["items"],
+        "title": "PageResult[ViolationResponse]"
+      },
+      "PiiSummary": {
+        "properties": {
+          "call_id": { "type": "string", "format": "uuid", "title": "Call Id" },
+          "entity_counts": {
+            "additionalProperties": { "type": "integer" },
+            "type": "object",
+            "title": "Entity Counts"
+          },
+          "segment_count": { "type": "integer", "minimum": 0.0, "title": "Segment Count" },
+          "redacted_segment_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Redacted Segment Count"
+          }
+        },
+        "type": "object",
+        "required": ["call_id", "segment_count", "redacted_segment_count"],
+        "title": "PiiSummary",
+        "description": "Per-call aggregate of detected PII (SPEC-006) \u2014 entity-type counts, no raw values."
+      },
+      "RedactedSegment": {
+        "properties": {
+          "call_id": { "type": "string", "format": "uuid", "title": "Call Id" },
+          "sequence": { "type": "integer", "minimum": 0.0, "title": "Sequence" },
+          "speaker": { "$ref": "#/components/schemas/SpeakerRole", "default": "UNKNOWN" },
+          "redacted_text": { "type": "string", "maxLength": 8000, "title": "Redacted Text" },
+          "start_ms": { "type": "integer", "minimum": 0.0, "title": "Start Ms" },
+          "end_ms": { "type": "integer", "minimum": 0.0, "title": "End Ms" },
+          "confidence": { "type": "number", "maximum": 1.0, "minimum": 0.0, "title": "Confidence" },
+          "language": {
+            "anyOf": [{ "type": "string", "maxLength": 16 }, { "type": "null" }],
+            "title": "Language"
+          },
+          "pii_entities": {
+            "additionalProperties": { "type": "integer" },
+            "type": "object",
+            "title": "Pii Entities"
+          },
+          "redaction_status": { "$ref": "#/components/schemas/RedactionStatus" },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" }
+        },
+        "type": "object",
+        "required": [
+          "call_id",
+          "sequence",
+          "redacted_text",
+          "start_ms",
+          "end_ms",
+          "confidence",
+          "redaction_status",
+          "created_at"
+        ],
+        "title": "RedactedSegment",
+        "description": "A durable, **redacted** transcript segment (SPEC-006) \u2014 the first durable record.\n\n`redacted_text` is post-Presidio (raw PII never reaches here); `pii_entities` records only\n*which* entity types occurred and how many \u2014 never the matched values. Carries the durable\nredacted-stream payload AND the API response shape (validated off the ORM row's `__dict__`)."
+      },
+      "RedactionStatus": {
+        "type": "string",
+        "enum": ["CLEAN", "REDACTED", "MASKED_ON_ERROR"],
+        "title": "RedactionStatus",
+        "description": "Outcome of running a segment through the PII redaction gate (SPEC-006)."
+      },
+      "RefreshInput": {
+        "properties": {
+          "refresh_token": { "type": "string", "minLength": 1, "title": "Refresh Token" }
+        },
+        "type": "object",
+        "required": ["refresh_token"],
+        "title": "RefreshInput",
+        "description": "Refresh payload \u2014 a refresh token exchanged for a new access token."
+      },
+      "RegisterInput": {
+        "properties": {
+          "email": { "type": "string", "format": "email", "title": "Email" },
+          "password": { "type": "string", "maxLength": 128, "minLength": 8, "title": "Password" },
+          "name": { "type": "string", "maxLength": 200, "minLength": 1, "title": "Name" }
+        },
+        "type": "object",
+        "required": ["email", "password", "name"],
+        "title": "RegisterInput",
+        "description": "Registration payload. Password policy (min 8) enforced here \u2192 enveloped 422."
+      },
+      "Regulator": {
+        "type": "string",
+        "enum": ["RBI", "SEBI", "IRDAI"],
+        "title": "Regulator",
+        "description": "Indian BFSI regulators whose circulars VoiceGuard checks against."
+      },
+      "RegulatorVerdict": {
+        "properties": {
+          "is_violation": { "type": "boolean", "title": "Is Violation" },
+          "violation_type": {
+            "anyOf": [{ "type": "string", "maxLength": 128 }, { "type": "null" }],
+            "title": "Violation Type"
+          },
+          "severity": { "$ref": "#/components/schemas/Severity", "default": "NONE" },
+          "rationale": { "type": "string", "maxLength": 4000, "title": "Rationale", "default": "" },
+          "citations": {
+            "items": { "$ref": "#/components/schemas/Citation" },
+            "type": "array",
+            "title": "Citations"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence",
+            "default": 0.0
+          },
+          "evaluated_text": {
+            "type": "string",
+            "maxLength": 8000,
+            "title": "Evaluated Text",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": ["is_violation"],
+        "title": "RegulatorVerdict",
+        "description": "The RBI Regulator agent's structured, cited verdict over one window/text."
+      },
+      "SafetyCategory": {
+        "type": "string",
+        "enum": ["ABUSE", "THREAT", "HARASSMENT", "NONE"],
+        "title": "SafetyCategory",
+        "description": "Agent-side safety violation categories (SPEC-011)."
+      },
+      "SafetyVerdict": {
+        "properties": {
+          "is_unsafe": { "type": "boolean", "title": "Is Unsafe", "default": false },
+          "categories": {
+            "items": { "$ref": "#/components/schemas/SafetyCategory" },
+            "type": "array",
+            "title": "Categories"
+          },
+          "severity": { "$ref": "#/components/schemas/Severity", "default": "NONE" },
+          "rationale": { "type": "string", "maxLength": 2000, "title": "Rationale", "default": "" },
+          "evaluated_text": {
+            "type": "string",
+            "maxLength": 8000,
+            "title": "Evaluated Text",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "SafetyVerdict",
+        "description": "The Safety Guard's read of one window/text (agent abuse/threats)."
+      },
+      "ScriptAuditInput": {
+        "properties": {
+          "text": { "type": "string", "maxLength": 8000, "minLength": 1, "title": "Text" },
+          "checklist": {
+            "anyOf": [
+              { "items": { "type": "string" }, "type": "array", "maxItems": 50 },
+              { "type": "null" }
+            ],
+            "title": "Checklist"
+          }
+        },
+        "type": "object",
+        "required": ["text"],
+        "title": "ScriptAuditInput",
+        "description": "Audit transcript text against a required-item checklist (default if omitted)."
+      },
+      "ScriptAuditVerdict": {
+        "properties": {
+          "items": {
+            "items": { "$ref": "#/components/schemas/ChecklistItemResult" },
+            "type": "array",
+            "title": "Items"
+          },
+          "missing_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Missing Count",
+            "default": 0
+          },
+          "severity": { "$ref": "#/components/schemas/Severity", "default": "NONE" },
+          "rationale": { "type": "string", "maxLength": 4000, "title": "Rationale", "default": "" },
+          "evaluated_text": {
+            "type": "string",
+            "maxLength": 8000,
+            "title": "Evaluated Text",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "ScriptAuditVerdict",
+        "description": "The Script Auditor's per-item coverage result over one window/text."
+      },
+      "SearchHit": {
+        "properties": {
+          "circular_id": { "type": "string", "format": "uuid", "title": "Circular Id" },
+          "regulator": { "$ref": "#/components/schemas/Regulator" },
+          "circular_number": { "type": "string", "title": "Circular Number" },
+          "title": { "type": "string", "title": "Title" },
+          "source_url": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Source Url"
+          },
+          "chunk_index": { "type": "integer", "title": "Chunk Index" },
+          "text": { "type": "string", "title": "Text" },
+          "score": { "type": "number", "title": "Score" }
+        },
+        "type": "object",
+        "required": [
+          "circular_id",
+          "regulator",
+          "circular_number",
+          "title",
+          "source_url",
+          "chunk_index",
+          "text",
+          "score"
+        ],
+        "title": "SearchHit",
+        "description": "One retrieved chunk with its parent-circular citation and similarity score."
+      },
+      "SearchInput": {
+        "properties": {
+          "query": { "type": "string", "maxLength": 4000, "minLength": 1, "title": "Query" },
+          "regulator": {
+            "anyOf": [{ "$ref": "#/components/schemas/Regulator" }, { "type": "null" }]
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "default": 5
+          }
+        },
+        "type": "object",
+        "required": ["query"],
+        "title": "SearchInput",
+        "description": "A semantic search over the corpus, optionally filtered by regulator."
+      },
+      "SentimentLabel": {
+        "type": "string",
+        "enum": ["POSITIVE", "NEUTRAL", "NEGATIVE", "DISTRESSED"],
+        "title": "SentimentLabel",
+        "description": "Borrower/call sentiment for the live feed (SPEC-011)."
+      },
+      "SentimentVerdict": {
+        "properties": {
+          "label": { "$ref": "#/components/schemas/SentimentLabel", "default": "NEUTRAL" },
+          "score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": -1.0,
+            "title": "Score",
+            "default": 0.0
+          },
+          "rationale": { "type": "string", "maxLength": 2000, "title": "Rationale", "default": "" },
+          "evaluated_text": {
+            "type": "string",
+            "maxLength": 8000,
+            "title": "Evaluated Text",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "title": "SentimentVerdict",
+        "description": "The Sentiment agent's read of one window/text."
+      },
+      "Severity": {
+        "type": "string",
+        "enum": ["NONE", "LOW", "MEDIUM", "HIGH", "CRITICAL"],
+        "title": "Severity",
+        "description": "Compliance-finding severity (shared by all agents + violation records)."
+      },
+      "SourceAgent": {
+        "type": "string",
+        "enum": ["REGULATOR", "SAFETY", "SCRIPT_AUDITOR"],
+        "title": "SourceAgent",
+        "description": "Which detection agent raised the violation."
+      },
+      "SpeakerRole": {
+        "type": "string",
+        "enum": ["AGENT", "BORROWER", "UNKNOWN"],
+        "title": "SpeakerRole",
+        "description": "Diarized speaker for a transcript segment (UNKNOWN when ASR gives none)."
+      },
+      "StartCallInput": {
+        "properties": {
+          "agent_user_id": { "type": "string", "format": "uuid", "title": "Agent User Id" },
+          "direction": { "$ref": "#/components/schemas/CallDirection" },
+          "team_id": {
+            "anyOf": [{ "type": "string", "format": "uuid" }, { "type": "null" }],
+            "title": "Team Id"
+          },
+          "borrower_ref": {
+            "anyOf": [{ "type": "string", "maxLength": 255 }, { "type": "null" }],
+            "title": "Borrower Ref"
+          },
+          "external_call_id": {
+            "anyOf": [{ "type": "string", "maxLength": 255 }, { "type": "null" }],
+            "title": "External Call Id"
+          }
+        },
+        "type": "object",
+        "required": ["agent_user_id", "direction"],
+        "title": "StartCallInput",
+        "description": "Start a call for an AGENT member of the org (created in INITIATED)."
+      },
+      "SuccessEnvelope_CallAuditExport_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/CallAuditExport" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[CallAuditExport]"
+      },
+      "SuccessEnvelope_CallResponse_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/CallResponse" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[CallResponse]"
+      },
+      "SuccessEnvelope_CallSummaryResponse_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/CallSummaryResponse" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[CallSummaryResponse]"
+      },
+      "SuccessEnvelope_CircularDetailResponse_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/CircularDetailResponse" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[CircularDetailResponse]"
+      },
+      "SuccessEnvelope_ComplianceReport_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/ComplianceReport" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[ComplianceReport]"
+      },
+      "SuccessEnvelope_DashboardFeed_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/DashboardFeed" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[DashboardFeed]"
+      },
+      "SuccessEnvelope_ErasureResult_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/ErasureResult" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[ErasureResult]"
+      },
+      "SuccessEnvelope_IncidentTicketResponse_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/IncidentTicketResponse" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[IncidentTicketResponse]"
+      },
+      "SuccessEnvelope_IngestAck_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/IngestAck" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[IngestAck]"
+      },
+      "SuccessEnvelope_LiveCallState_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/LiveCallState" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[LiveCallState]"
+      },
+      "SuccessEnvelope_MembershipResponse_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/MembershipResponse" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[MembershipResponse]"
+      },
+      "SuccessEnvelope_OrganizationResponse_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/OrganizationResponse" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[OrganizationResponse]"
+      },
+      "SuccessEnvelope_PageResult_CallResponse__": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/PageResult_CallResponse_" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[PageResult[CallResponse]]"
+      },
+      "SuccessEnvelope_PageResult_CircularResponse__": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/PageResult_CircularResponse_" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[PageResult[CircularResponse]]"
+      },
+      "SuccessEnvelope_PageResult_IncidentTicketResponse__": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/PageResult_IncidentTicketResponse_" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[PageResult[IncidentTicketResponse]]"
+      },
+      "SuccessEnvelope_PageResult_MembershipResponse__": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/PageResult_MembershipResponse_" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[PageResult[MembershipResponse]]"
+      },
+      "SuccessEnvelope_PageResult_OrganizationResponse__": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/PageResult_OrganizationResponse_" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[PageResult[OrganizationResponse]]"
+      },
+      "SuccessEnvelope_PageResult_RedactedSegment__": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/PageResult_RedactedSegment_" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[PageResult[RedactedSegment]]"
+      },
+      "SuccessEnvelope_PageResult_TeamMemberResponse__": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/PageResult_TeamMemberResponse_" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[PageResult[TeamMemberResponse]]"
+      },
+      "SuccessEnvelope_PageResult_TeamResponse__": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/PageResult_TeamResponse_" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[PageResult[TeamResponse]]"
+      },
+      "SuccessEnvelope_PageResult_ViolationResponse__": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/PageResult_ViolationResponse_" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[PageResult[ViolationResponse]]"
+      },
+      "SuccessEnvelope_PiiSummary_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/PiiSummary" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[PiiSummary]"
+      },
+      "SuccessEnvelope_RegulatorVerdict_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/RegulatorVerdict" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[RegulatorVerdict]"
+      },
+      "SuccessEnvelope_SafetyVerdict_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/SafetyVerdict" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[SafetyVerdict]"
+      },
+      "SuccessEnvelope_ScriptAuditVerdict_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/ScriptAuditVerdict" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[ScriptAuditVerdict]"
+      },
+      "SuccessEnvelope_SentimentVerdict_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/SentimentVerdict" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[SentimentVerdict]"
+      },
+      "SuccessEnvelope_TeamMemberResponse_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/TeamMemberResponse" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[TeamMemberResponse]"
+      },
+      "SuccessEnvelope_TeamResponse_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/TeamResponse" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[TeamResponse]"
+      },
+      "SuccessEnvelope_TokenResponse_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/TokenResponse" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[TokenResponse]"
+      },
+      "SuccessEnvelope_UserDataExport_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/UserDataExport" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[UserDataExport]"
+      },
+      "SuccessEnvelope_UserResponse_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/UserResponse" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[UserResponse]"
+      },
+      "SuccessEnvelope_ViolationResponse_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/ViolationResponse" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[ViolationResponse]"
+      },
+      "SuccessEnvelope_WindowAssessment_": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": { "$ref": "#/components/schemas/WindowAssessment" },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[WindowAssessment]"
+      },
+      "SuccessEnvelope_dict_str__bool__": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": {
+            "additionalProperties": { "type": "boolean" },
+            "type": "object",
+            "title": "Data"
+          },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[dict[str, bool]]"
+      },
+      "SuccessEnvelope_list_SearchHit__": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": {
+            "items": { "$ref": "#/components/schemas/SearchHit" },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[list[SearchHit]]"
+      },
+      "SuccessEnvelope_list_TranscriptSegment__": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": {
+            "items": { "$ref": "#/components/schemas/TranscriptSegment" },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[list[TranscriptSegment]]"
+      },
+      "SuccessEnvelope_list_TranscriptWindow__": {
+        "properties": {
+          "ok": { "type": "boolean", "const": true, "title": "Ok", "default": true },
+          "data": {
+            "items": { "$ref": "#/components/schemas/TranscriptWindow" },
+            "type": "array",
+            "title": "Data"
+          },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        },
+        "type": "object",
+        "required": ["data", "meta"],
+        "title": "SuccessEnvelope[list[TranscriptWindow]]"
+      },
+      "SummaryStatus": {
+        "type": "string",
+        "enum": ["COMPLETE", "DEGRADED"],
+        "title": "SummaryStatus",
+        "description": "Whether the LLM narrative succeeded (score is always computed regardless)."
+      },
+      "TeamMemberResponse": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "team_id": { "type": "string", "format": "uuid", "title": "Team Id" },
+          "user_id": { "type": "string", "format": "uuid", "title": "User Id" },
+          "email": { "type": "string", "format": "email", "title": "Email" },
+          "name": { "type": "string", "title": "Name" },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" }
+        },
+        "type": "object",
+        "required": ["id", "team_id", "user_id", "email", "name", "created_at"],
+        "title": "TeamMemberResponse",
+        "description": "An agent on a team, including their email/name (joined from `users`)."
+      },
+      "TeamResponse": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "organization_id": { "type": "string", "format": "uuid", "title": "Organization Id" },
+          "name": { "type": "string", "title": "Name" },
+          "supervisor_user_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Supervisor User Id"
+          },
+          "status": { "$ref": "#/components/schemas/TeamStatus" },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" }
+        },
+        "type": "object",
+        "required": ["id", "organization_id", "name", "supervisor_user_id", "status", "created_at"],
+        "title": "TeamResponse",
+        "description": "A team within an organization."
+      },
+      "TeamStatus": {
+        "type": "string",
+        "enum": ["ACTIVE", "ARCHIVED"],
+        "title": "TeamStatus",
+        "description": "Team lifecycle state."
+      },
+      "TicketProvider": {
+        "type": "string",
+        "enum": ["SERVICENOW", "JIRA"],
+        "title": "TicketProvider",
+        "description": "External incident tracker."
+      },
+      "TicketStatus": {
+        "type": "string",
+        "enum": ["PENDING", "FILED", "FAILED"],
+        "title": "TicketStatus",
+        "description": "Filing lifecycle of an incident ticket."
+      },
+      "TokenResponse": {
+        "properties": {
+          "access_token": { "type": "string", "title": "Access Token" },
+          "refresh_token": { "type": "string", "title": "Refresh Token" },
+          "token_type": { "type": "string", "title": "Token Type", "default": "bearer" },
+          "expires_in": { "type": "integer", "title": "Expires In" }
+        },
+        "type": "object",
+        "required": ["access_token", "refresh_token", "expires_in"],
+        "title": "TokenResponse",
+        "description": "Issued token pair for login/refresh."
+      },
+      "TranscriptSegment": {
+        "properties": {
+          "call_id": { "type": "string", "format": "uuid", "title": "Call Id" },
+          "sequence": { "type": "integer", "minimum": 0.0, "title": "Sequence" },
+          "speaker": { "$ref": "#/components/schemas/SpeakerRole", "default": "UNKNOWN" },
+          "text": { "type": "string", "maxLength": 8000, "title": "Text" },
+          "start_ms": { "type": "integer", "minimum": 0.0, "title": "Start Ms" },
+          "end_ms": { "type": "integer", "minimum": 0.0, "title": "End Ms" },
+          "confidence": { "type": "number", "maximum": 1.0, "minimum": 0.0, "title": "Confidence" },
+          "is_final": { "type": "boolean", "title": "Is Final", "default": true },
+          "language": {
+            "anyOf": [{ "type": "string", "maxLength": 16 }, { "type": "null" }],
+            "title": "Language"
+          },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" }
+        },
+        "type": "object",
+        "required": [
+          "call_id",
+          "sequence",
+          "text",
+          "start_ms",
+          "end_ms",
+          "confidence",
+          "created_at"
+        ],
+        "title": "TranscriptSegment",
+        "description": "One ASR result for a call \u2014 the transcript-stream payload."
+      },
+      "TranscriptWindow": {
+        "properties": {
+          "call_id": { "type": "string", "format": "uuid", "title": "Call Id" },
+          "window_index": { "type": "integer", "minimum": 0.0, "title": "Window Index" },
+          "redacted_text": { "type": "string", "maxLength": 32000, "title": "Redacted Text" },
+          "start_ms": { "type": "integer", "minimum": 0.0, "title": "Start Ms" },
+          "end_ms": { "type": "integer", "minimum": 0.0, "title": "End Ms" },
+          "segment_count": { "type": "integer", "minimum": 1.0, "title": "Segment Count" },
+          "speakers": {
+            "items": { "$ref": "#/components/schemas/SpeakerRole" },
+            "type": "array",
+            "title": "Speakers"
+          },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" }
+        },
+        "type": "object",
+        "required": [
+          "call_id",
+          "window_index",
+          "redacted_text",
+          "start_ms",
+          "end_ms",
+          "segment_count",
+          "created_at"
+        ],
+        "title": "TranscriptWindow",
+        "description": "A 2\u20134 s buffer of consecutive redacted segments (SPEC-007) \u2014 the agent-graph unit.\n\nCarries the joined **redacted** text only (input is the redacted stream \u2014 belief #13).\nTransient (per-call capped Redis stream); not a durable record."
+      },
+      "UpdateMembershipInput": {
+        "properties": {
+          "role": { "anyOf": [{ "$ref": "#/components/schemas/OrgRole" }, { "type": "null" }] },
+          "status": {
+            "anyOf": [{ "$ref": "#/components/schemas/MembershipStatus" }, { "type": "null" }]
+          }
+        },
+        "type": "object",
+        "title": "UpdateMembershipInput",
+        "description": "Partial update of a member's role and/or status."
+      },
+      "UpdateOrganizationInput": {
+        "properties": {
+          "name": {
+            "anyOf": [{ "type": "string", "maxLength": 200, "minLength": 1 }, { "type": "null" }],
+            "title": "Name"
+          },
+          "status": {
+            "anyOf": [{ "$ref": "#/components/schemas/OrganizationStatus" }, { "type": "null" }]
+          }
+        },
+        "type": "object",
+        "title": "UpdateOrganizationInput",
+        "description": "Partial update \u2014 any field omitted is left unchanged."
+      },
+      "UpdateTeamInput": {
+        "properties": {
+          "name": {
+            "anyOf": [{ "type": "string", "maxLength": 200, "minLength": 1 }, { "type": "null" }],
+            "title": "Name"
+          },
+          "supervisor_user_id": {
+            "anyOf": [{ "type": "string", "format": "uuid" }, { "type": "null" }],
+            "title": "Supervisor User Id"
+          },
+          "status": { "anyOf": [{ "$ref": "#/components/schemas/TeamStatus" }, { "type": "null" }] }
+        },
+        "type": "object",
+        "title": "UpdateTeamInput",
+        "description": "Partial update of a team."
+      },
+      "UserDataExport": {
+        "properties": {
+          "user": { "$ref": "#/components/schemas/UserResponse" },
+          "call_ids": {
+            "items": { "type": "string", "format": "uuid" },
+            "type": "array",
+            "title": "Call Ids"
+          }
+        },
+        "type": "object",
+        "required": ["user", "call_ids"],
+        "title": "UserDataExport",
+        "description": "A data-subject's DPDPA export \u2014 their account + associated call ids."
+      },
+      "UserResponse": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "email": { "type": "string", "format": "email", "title": "Email" },
+          "name": { "type": "string", "title": "Name" },
+          "status": { "$ref": "#/components/schemas/UserStatus" },
+          "is_platform_admin": { "type": "boolean", "title": "Is Platform Admin", "default": false }
+        },
+        "type": "object",
+        "required": ["id", "email", "name", "status"],
+        "title": "UserResponse",
+        "description": "Public user representation \u2014 NEVER includes the password hash."
+      },
+      "UserStatus": {
+        "type": "string",
+        "enum": ["ACTIVE", "DISABLED"],
+        "title": "UserStatus",
+        "description": "Account state \u2014 only ACTIVE accounts may authenticate."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": { "anyOf": [{ "type": "string" }, { "type": "integer" }] },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": { "type": "string", "title": "Message" },
+          "type": { "type": "string", "title": "Error Type" },
+          "input": { "title": "Input" },
+          "ctx": { "type": "object", "title": "Context" }
+        },
+        "type": "object",
+        "required": ["loc", "msg", "type"],
+        "title": "ValidationError"
+      },
+      "ViolationResponse": {
+        "properties": {
+          "id": { "type": "string", "format": "uuid", "title": "Id" },
+          "organization_id": { "type": "string", "format": "uuid", "title": "Organization Id" },
+          "call_id": { "type": "string", "format": "uuid", "title": "Call Id" },
+          "source_agent": { "$ref": "#/components/schemas/SourceAgent" },
+          "violation_type": { "type": "string", "title": "Violation Type" },
+          "severity": { "$ref": "#/components/schemas/Severity" },
+          "rationale": { "type": "string", "title": "Rationale" },
+          "regulator": {
+            "anyOf": [{ "$ref": "#/components/schemas/Regulator" }, { "type": "null" }]
+          },
+          "circular_number": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Circular Number"
+          },
+          "evidence_text": { "type": "string", "title": "Evidence Text" },
+          "detected_at": { "type": "string", "format": "date-time", "title": "Detected At" },
+          "created_at": { "type": "string", "format": "date-time", "title": "Created At" }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "organization_id",
+          "call_id",
+          "source_agent",
+          "violation_type",
+          "severity",
+          "rationale",
+          "regulator",
+          "circular_number",
+          "evidence_text",
+          "detected_at",
+          "created_at"
+        ],
+        "title": "ViolationResponse",
+        "description": "A durable violation record."
+      },
+      "WindowAssessment": {
+        "properties": {
+          "call_id": { "type": "string", "format": "uuid", "title": "Call Id" },
+          "overall_severity": { "$ref": "#/components/schemas/Severity", "default": "NONE" },
+          "has_violation": { "type": "boolean", "title": "Has Violation", "default": false },
+          "risk_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Risk Score",
+            "default": 0.0
+          },
+          "regulator": {
+            "anyOf": [{ "$ref": "#/components/schemas/RegulatorVerdict" }, { "type": "null" }]
+          },
+          "script_audit": {
+            "anyOf": [{ "$ref": "#/components/schemas/ScriptAuditVerdict" }, { "type": "null" }]
+          },
+          "sentiment": {
+            "anyOf": [{ "$ref": "#/components/schemas/SentimentVerdict" }, { "type": "null" }]
+          },
+          "safety": {
+            "anyOf": [{ "$ref": "#/components/schemas/SafetyVerdict" }, { "type": "null" }]
+          },
+          "agent_errors": {
+            "items": { "type": "string" },
+            "type": "array",
+            "title": "Agent Errors"
+          }
+        },
+        "type": "object",
+        "required": ["call_id"],
+        "title": "WindowAssessment",
+        "description": "The reduced result of the agent fan-out over one window (SPEC-012)."
+      }
+    }
+  }
+}
