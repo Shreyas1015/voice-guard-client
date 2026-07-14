@@ -33,7 +33,7 @@ jobs:
             echo "::notice::No package.json yet (bare harness) — skipping verify steps. Run /infra-setup to scaffold the app."
           fi
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.app.outputs.exists == 'true'
         with:
           node-version: 'lts/*'
@@ -78,7 +78,7 @@ jobs:
         run: |
           if [ -f package.json ]; then echo "exists=true" >> "$GITHUB_OUTPUT";
           else echo "exists=false" >> "$GITHUB_OUTPUT"; echo "::notice::No app yet — skipping e2e."; fi
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.app.outputs.exists == 'true'
         with:
           node-version: 'lts/*'
@@ -111,7 +111,7 @@ jobs:
           if [ -f package-lock.json ]; then echo "lock=true" >> "$GITHUB_OUTPUT";
           else echo "lock=false" >> "$GITHUB_OUTPUT"; echo "::notice::No lockfile yet — skipping npm audit."; fi
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: steps.app.outputs.lock == 'true'
         with:
           node-version: 'lts/*'
